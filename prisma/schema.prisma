@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  title       String
+  description String
+  icon        String
+  order       Int
+  articles    Article[]
+}
+
+model Article {
+  id         String     @id @default(cuid())
+  slug       String     @unique
+  title      String
+  excerpt    String
+  content    String
+  difficulty Difficulty @default(BEGINNER)
+  readTime   Int
+  tags       String[]
+  published  Boolean    @default(true)
+  categoryId String
+  category   Category   @relation(fields: [categoryId], references: [id])
+  createdAt  DateTime   @default(now())
+}
+
+enum Difficulty {
+  BEGINNER
+  INTERMEDIATE
+  ADVANCED
+}
